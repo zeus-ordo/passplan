@@ -1,0 +1,200 @@
+{
+  "id": "91eb1c11-64f6-4fc4-8dc7-6708b251f47e",
+  "createdAt": "2026-04-01T02:42:36.102Z",
+  "updatedAt": "2026-04-01T02:42:36.103Z",
+  "applicantProfile": {
+    "applicationDate": "",
+    "fullName": "",
+    "nameInJapanese": "",
+    "furigana": "",
+    "dateOfBirth": "",
+    "age": null,
+    "sex": "unspecified",
+    "nationalityOrRegion": ""
+  },
+  "contactInfo": {
+    "phoneNumber": "",
+    "emailAddress": "",
+    "currentAddressPhoneNumber": "",
+    "contactAddressPhoneNumber": ""
+  },
+  "addressInfo": {
+    "currentAddress": "",
+    "currentAddressReading": "",
+    "contactAddress": "",
+    "contactAddressReading": "",
+    "businessOfficeAddress": ""
+  },
+  "resume": {
+    "academicHistory": [],
+    "workHistory": [],
+    "qualifications": [],
+    "specialNotes": "",
+    "dependentsCount": 0,
+    "hasSpouse": null,
+    "supportsSpouse": null
+  },
+  "businessProfile": {
+    "motivation": "",
+    "role": "",
+    "background": "",
+    "plannedFoundingDate": "",
+    "industryCategory": null,
+    "productsOrServices": "",
+    "capitalInvestment": 0
+  },
+  "businessPartners": [],
+  "shareholders": [],
+  "boardMembers": [],
+  "employeePlan": {
+    "years": [
+      {
+        "yearLabel": "year1",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      },
+      {
+        "yearLabel": "year2",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      },
+      {
+        "yearLabel": "year3",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      }
+    ]
+  },
+  "businessOutline": {
+    "summary": "",
+    "salesMethod": "",
+    "suppliersAndCosts": "",
+    "requiredResources": "",
+    "profitabilityReason": ""
+  },
+  "activitySchedule": [],
+  "profitPlan": {
+    "expectedCorporateFoundingDate": "",
+    "expectedFiscalYearEndMonth": "",
+    "years": {
+      "year1": {
+        "sales": 0,
+        "costOfGoodsSold": 0,
+        "grossProfit": 0,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 0,
+        "profitAfterTaxes": 0
+      },
+      "year2": {
+        "sales": 0,
+        "costOfGoodsSold": 0,
+        "grossProfit": 0,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 0,
+        "profitAfterTaxes": 0
+      },
+      "year3": {
+        "sales": 0,
+        "costOfGoodsSold": 0,
+        "grossProfit": 0,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 0,
+        "profitAfterTaxes": 0
+      }
+    }
+  },
+  "capitalPlan": {
+    "expectedCorporateFoundingDate": "",
+    "cashBalanceAtOpening": 0,
+    "expectedFiscalYearEndMonth": "",
+    "useOfCapital": {
+      "year1": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      },
+      "year2": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      },
+      "year3": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      }
+    },
+    "raisingCapital": {
+      "year1": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      },
+      "year2": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      },
+      "year3": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      }
+    },
+    "remainingCapitalBalance": {
+      "year1": 0,
+      "year2": 0,
+      "year3": 0
+    }
+  },
+  "documentLanguage": "en",
+  "generationMetadata": {
+    "uiLanguage": "en",
+    "intakeMode": "manual",
+    "lastGeneratedAt": null,
+    "unresolvedQuestions": [],
+    "assumedFields": []
+  }
+}

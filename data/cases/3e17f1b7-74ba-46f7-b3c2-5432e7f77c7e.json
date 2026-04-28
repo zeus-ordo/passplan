@@ -1,0 +1,239 @@
+{
+  "id": "3e17f1b7-74ba-46f7-b3c2-5432e7f77c7e",
+  "createdAt": "2026-04-01T14:48:41.772Z",
+  "updatedAt": "2026-04-01T14:48:42.215Z",
+  "applicantProfile": {
+    "applicationDate": "",
+    "fullName": "Jane Founder",
+    "nameInJapanese": "",
+    "furigana": "",
+    "dateOfBirth": "",
+    "age": null,
+    "sex": "unspecified",
+    "nationalityOrRegion": "Taiwan"
+  },
+  "contactInfo": {
+    "phoneNumber": "+886-912-345-678",
+    "emailAddress": "",
+    "currentAddressPhoneNumber": "",
+    "contactAddressPhoneNumber": ""
+  },
+  "addressInfo": {
+    "currentAddress": "",
+    "currentAddressReading": "",
+    "contactAddress": "",
+    "contactAddressReading": "",
+    "businessOfficeAddress": ""
+  },
+  "resume": {
+    "academicHistory": [],
+    "workHistory": [],
+    "qualifications": [],
+    "specialNotes": "",
+    "dependentsCount": 0,
+    "hasSpouse": null,
+    "supportsSpouse": null,
+    "photoAsset": {
+      "fileName": "resume-photo.png",
+      "mimeType": "image/png",
+      "storagePath": "C:\\Users\\Zues\\Desktop\\passplan\\data\\cases\\assets\\3e17f1b7-74ba-46f7-b3c2-5432e7f77c7e-photo.png"
+    }
+  },
+  "businessProfile": {
+    "motivation": "I want to build a B2B wellness export support business in Fukuoka.",
+    "role": "",
+    "background": "",
+    "plannedFoundingDate": "",
+    "industryCategory": null,
+    "productsOrServices": "I want to build a B2B wellness export support business in Fukuoka.",
+    "capitalInvestment": 0
+  },
+  "businessPartners": [],
+  "shareholders": [],
+  "boardMembers": [],
+  "employeePlan": {
+    "years": [
+      {
+        "yearLabel": "year1",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      },
+      {
+        "yearLabel": "year2",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      },
+      {
+        "yearLabel": "year3",
+        "fullTimeCount": 0,
+        "fullTimeSalary": 0,
+        "partTimeCount": 0,
+        "partTimeSalary": 0
+      }
+    ]
+  },
+  "businessOutline": {
+    "summary": "Detailed business summary for preview.",
+    "salesMethod": "B2B sales",
+    "suppliersAndCosts": "",
+    "requiredResources": "",
+    "profitabilityReason": "Needs user confirmation based on the intake description."
+  },
+  "activitySchedule": [],
+  "profitPlan": {
+    "expectedCorporateFoundingDate": "",
+    "expectedFiscalYearEndMonth": "",
+    "years": {
+      "year1": {
+        "sales": 1000,
+        "costOfGoodsSold": 0,
+        "grossProfit": 700,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 600,
+        "profitAfterTaxes": 0
+      },
+      "year2": {
+        "sales": 0,
+        "costOfGoodsSold": 0,
+        "grossProfit": 0,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 0,
+        "profitAfterTaxes": 0
+      },
+      "year3": {
+        "sales": 0,
+        "costOfGoodsSold": 0,
+        "grossProfit": 0,
+        "sellingGeneralAdministrativeExpenses": 0,
+        "rentUtilitiesInternet": 0,
+        "advertisingExpense": 0,
+        "businessConsignmentExpense": 0,
+        "suppliesExpense": 0,
+        "travelTransportationExpense": 0,
+        "directorSalary": 0,
+        "employeeSalary": 0,
+        "legalWelfareExpense": 0,
+        "otherExpense": 0,
+        "operatingProfit": 0,
+        "profitAfterTaxes": 0
+      }
+    }
+  },
+  "capitalPlan": {
+    "expectedCorporateFoundingDate": "",
+    "cashBalanceAtOpening": 0,
+    "expectedFiscalYearEndMonth": "",
+    "useOfCapital": {
+      "year1": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      },
+      "year2": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      },
+      "year3": {
+        "realEstate": 0,
+        "facilityEquipment": 0,
+        "loanRepayment": 0,
+        "other": 0
+      }
+    },
+    "raisingCapital": {
+      "year1": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      },
+      "year2": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      },
+      "year3": {
+        "profit": 0,
+        "depreciation": 0,
+        "newLoan": 0,
+        "transferOfPersonalCapital": 0,
+        "other": 0
+      }
+    },
+    "remainingCapitalBalance": {
+      "year1": 0,
+      "year2": 0,
+      "year3": 0
+    }
+  },
+  "caseMetadata": {
+    "title": "",
+    "status": "draft",
+    "archivedAt": null
+  },
+  "documentLanguage": "en",
+  "localizedContent": {
+    "zh-TW": {
+      "businessConcept": "",
+      "fukuokaMotivation": "",
+      "businessOperations": "",
+      "timeline": []
+    },
+    "en": {
+      "businessConcept": "I want to build a B2B wellness export support business in Fukuoka.",
+      "fukuokaMotivation": "I want to build a B2B wellness export support business in Fukuoka.",
+      "businessOperations": "B2B sales",
+      "timeline": []
+    },
+    "ja": {
+      "businessConcept": "日本語プレビューの事業概要",
+      "fukuokaMotivation": "",
+      "businessOperations": "",
+      "timeline": []
+    }
+  },
+  "generationMetadata": {
+    "uiLanguage": "en",
+    "intakeMode": "manual",
+    "lastGeneratedAt": null,
+    "unresolvedQuestions": [
+      "capital investment",
+      "planned founding date"
+    ],
+    "assumedFields": [
+      "businessProfile.productsOrServices",
+      "businessProfile.motivation",
+      "businessOutline.summary",
+      "businessOutline.salesMethod",
+      "businessOutline.profitabilityReason"
+    ]
+  }
+}
