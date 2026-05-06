@@ -79,6 +79,11 @@ const localizedSectionContentSchema = z.object({
   businessConcept: z.string().default(''),
   fukuokaMotivation: z.string().default(''),
   businessOperations: z.string().default(''),
+  businessRole: z.string().default(''),
+  businessBackground: z.string().default(''),
+  suppliersAndCosts: z.string().default(''),
+  requiredResources: z.string().default(''),
+  profitabilityReason: z.string().default(''),
   timeline: z.array(z.string()).default([]),
 });
 

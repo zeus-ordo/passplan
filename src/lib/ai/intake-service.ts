@@ -105,6 +105,11 @@ function applyLocalizedContent(draft: CaseDraft, targetLanguages: AppLocale[]) {
     draft.localizedContent[language].businessConcept = draft.businessOutline.summary;
     draft.localizedContent[language].fukuokaMotivation = draft.businessProfile.motivation;
     draft.localizedContent[language].businessOperations = draft.businessOutline.salesMethod;
+    draft.localizedContent[language].businessRole = draft.businessProfile.role;
+    draft.localizedContent[language].businessBackground = draft.businessProfile.background;
+    draft.localizedContent[language].suppliersAndCosts = draft.businessOutline.suppliersAndCosts;
+    draft.localizedContent[language].requiredResources = draft.businessOutline.requiredResources;
+    draft.localizedContent[language].profitabilityReason = draft.businessOutline.profitabilityReason;
     draft.localizedContent[language].timeline = draft.activitySchedule.map((row) => row.activity);
   }
 }
