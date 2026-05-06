@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { IntakeChatPanel } from '@/components/chat/intake-chat-panel';
+import { buildCaseDraftFromEditorState, getEditorDraftStateFromCase } from '@/components/forms/case-editor-draft-state';
 import { ApplicantMetadataSection } from '@/components/forms/applicant-metadata-section';
 import { BusinessFinanceSections } from '@/components/forms/business-finance-sections';
 import { generateThreeYearFinancePlan, type FinanceAssumptions } from '@/lib/finance/generator';
@@ -176,47 +177,124 @@ function parseSchedule(input: string) {
 }
 
 export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
+  const initialEditorState = getEditorDraftStateFromCase(initialCase);
   const [currentCase, setCurrentCase] = useState(initialCase);
-  const [fullName, setFullName] = useState(initialCase.applicantProfile.fullName);
-  const [caseTitle, setCaseTitle] = useState(initialCase.caseMetadata.title);
-  const [caseStatus, setCaseStatus] = useState(initialCase.caseMetadata.status);
-  const [nameInJapanese, setNameInJapanese] = useState(initialCase.applicantProfile.nameInJapanese);
-  const [furigana, setFurigana] = useState(initialCase.applicantProfile.furigana);
-  const [dateOfBirth, setDateOfBirth] = useState(initialCase.applicantProfile.dateOfBirth);
-  const [nationalityOrRegion, setNationalityOrRegion] = useState(initialCase.applicantProfile.nationalityOrRegion);
-  const [phoneNumber, setPhoneNumber] = useState(initialCase.contactInfo.phoneNumber);
+  const [fullName, setFullName] = useState(initialEditorState.fullName);
+  const [caseTitle, setCaseTitle] = useState(initialEditorState.caseTitle);
+  const [caseStatus, setCaseStatus] = useState(initialEditorState.caseStatus);
+  const [nameInJapanese, setNameInJapanese] = useState(initialEditorState.nameInJapanese);
+  const [furigana, setFurigana] = useState(initialEditorState.furigana);
+  const [dateOfBirth, setDateOfBirth] = useState(initialEditorState.dateOfBirth);
+  const [nationalityOrRegion, setNationalityOrRegion] = useState(initialEditorState.nationalityOrRegion);
+  const [phoneNumber, setPhoneNumber] = useState(initialEditorState.phoneNumber);
   const [statusMessage, setStatusMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [intakeTranscript, setIntakeTranscript] = useState('');
   const [isApplyingIntake, setIsApplyingIntake] = useState(false);
-  const [academicRows, setAcademicRows] = useState(historyRowsToUiRows(initialCase.resume.academicHistory));
-  const [workRows, setWorkRows] = useState(historyRowsToUiRows(initialCase.resume.workHistory));
-  const [qualificationRows, setQualificationRows] = useState(historyRowsToUiRows(initialCase.resume.qualifications));
-  const [specialNotes, setSpecialNotes] = useState(initialCase.resume.specialNotes);
-  const [businessSummary, setBusinessSummary] = useState(initialCase.businessOutline.summary);
-  const [fukuokaMotivation, setFukuokaMotivation] = useState(initialCase.businessProfile.motivation);
-  const [plannedFoundingDate, setPlannedFoundingDate] = useState(initialCase.businessProfile.plannedFoundingDate);
-  const [productsOrServices, setProductsOrServices] = useState(initialCase.businessProfile.productsOrServices);
-  const [businessOfficeAddress, setBusinessOfficeAddress] = useState(initialCase.addressInfo.businessOfficeAddress);
-  const [capitalInvestment, setCapitalInvestment] = useState(String(initialCase.businessProfile.capitalInvestment));
-  const [industryCategory, setIndustryCategory] = useState(initialCase.businessProfile.industryCategory);
-  const [salesMethod, setSalesMethod] = useState(initialCase.businessOutline.salesMethod);
-  const [suppliersAndCosts, setSuppliersAndCosts] = useState(initialCase.businessOutline.suppliersAndCosts);
-  const [requiredResources, setRequiredResources] = useState(initialCase.businessOutline.requiredResources);
-  const [profitabilityReason, setProfitabilityReason] = useState(initialCase.businessOutline.profitabilityReason);
-  const [timelineRows, setTimelineRows] = useState(scheduleRowsToUiRows(initialCase.activitySchedule));
-  const [financialInputs, setFinancialInputs] = useState(financialValuesToInputs(initialCase.profitPlan.years));
-  const [financeAssumptions, setFinanceAssumptions] = useState(financeAssumptionsToInputs(initialCase.profitPlan.assumptions));
-  const [documentLanguage, setDocumentLanguage] = useState<SupportedDocumentLanguage>(initialCase.documentLanguage);
-  const [photoPreviewUrl, setPhotoPreviewUrl] = useState(initialCase.resume.photoAsset ? `file://${initialCase.resume.photoAsset.storagePath}` : '');
+  const [academicRows, setAcademicRows] = useState(initialEditorState.academicRows);
+  const [workRows, setWorkRows] = useState(initialEditorState.workRows);
+  const [qualificationRows, setQualificationRows] = useState(initialEditorState.qualificationRows);
+  const [specialNotes, setSpecialNotes] = useState(initialEditorState.specialNotes);
+  const [businessSummary, setBusinessSummary] = useState(initialEditorState.businessSummary);
+  const [fukuokaMotivation, setFukuokaMotivation] = useState(initialEditorState.fukuokaMotivation);
+  const [businessRole, setBusinessRole] = useState(initialEditorState.businessRole);
+  const [businessBackground, setBusinessBackground] = useState(initialEditorState.businessBackground);
+  const [plannedFoundingDate, setPlannedFoundingDate] = useState(initialEditorState.plannedFoundingDate);
+  const [productsOrServices, setProductsOrServices] = useState(initialEditorState.productsOrServices);
+  const [businessOfficeAddress, setBusinessOfficeAddress] = useState(initialEditorState.businessOfficeAddress);
+  const [capitalInvestment, setCapitalInvestment] = useState(initialEditorState.capitalInvestment);
+  const [industryCategory, setIndustryCategory] = useState(initialEditorState.industryCategory);
+  const [salesMethod, setSalesMethod] = useState(initialEditorState.salesMethod);
+  const [suppliersAndCosts, setSuppliersAndCosts] = useState(initialEditorState.suppliersAndCosts);
+  const [requiredResources, setRequiredResources] = useState(initialEditorState.requiredResources);
+  const [profitabilityReason, setProfitabilityReason] = useState(initialEditorState.profitabilityReason);
+  const [timelineRows, setTimelineRows] = useState(initialEditorState.timelineRows);
+  const [financialInputs, setFinancialInputs] = useState(initialEditorState.financialInputs);
+  const [financeAssumptions, setFinanceAssumptions] = useState(initialEditorState.financeAssumptions);
+  const [documentLanguage, setDocumentLanguage] = useState<SupportedDocumentLanguage>(initialEditorState.documentLanguage);
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState(initialEditorState.photoPreviewUrl);
   const [isRegeneratingLanguageDraft, setIsRegeneratingLanguageDraft] = useState(false);
+  const [isGeneratingDraftBundle, setIsGeneratingDraftBundle] = useState(false);
   const [draftPreview, setDraftPreview] = useState<{
     section: DraftableSection;
     currentText: string;
     suggestedText: string;
+    unresolvedQuestions: string[];
+    assumedFields: string[];
   } | null>(null);
   const caseValidation = validateCaseDraft(currentCase);
   const financialValidation = validateFinancialPlan(currentCase);
+
+  function applyCaseToEditor(nextCase: CaseDraft) {
+    const nextState = getEditorDraftStateFromCase(nextCase);
+
+    setCurrentCase(nextCase);
+    setFullName(nextState.fullName);
+    setCaseTitle(nextState.caseTitle);
+    setCaseStatus(nextState.caseStatus);
+    setNameInJapanese(nextState.nameInJapanese);
+    setFurigana(nextState.furigana);
+    setDateOfBirth(nextState.dateOfBirth);
+    setNationalityOrRegion(nextState.nationalityOrRegion);
+    setPhoneNumber(nextState.phoneNumber);
+    setAcademicRows(nextState.academicRows);
+    setWorkRows(nextState.workRows);
+    setQualificationRows(nextState.qualificationRows);
+    setSpecialNotes(nextState.specialNotes);
+    setBusinessSummary(nextState.businessSummary);
+    setFukuokaMotivation(nextState.fukuokaMotivation);
+    setBusinessRole(nextState.businessRole);
+    setBusinessBackground(nextState.businessBackground);
+    setPlannedFoundingDate(nextState.plannedFoundingDate);
+    setProductsOrServices(nextState.productsOrServices);
+    setBusinessOfficeAddress(nextState.businessOfficeAddress);
+    setCapitalInvestment(nextState.capitalInvestment);
+    setIndustryCategory(nextState.industryCategory);
+    setSalesMethod(nextState.salesMethod);
+    setSuppliersAndCosts(nextState.suppliersAndCosts);
+    setRequiredResources(nextState.requiredResources);
+    setProfitabilityReason(nextState.profitabilityReason);
+    setTimelineRows(nextState.timelineRows);
+    setFinancialInputs(nextState.financialInputs);
+    setFinanceAssumptions(nextState.financeAssumptions);
+    setDocumentLanguage(nextState.documentLanguage);
+    setPhotoPreviewUrl(nextState.photoPreviewUrl);
+  }
+
+  function makeCurrentDraftSnapshot(): CaseDraft {
+    return buildCaseDraftFromEditorState(currentCase, {
+      fullName,
+      caseTitle,
+      caseStatus,
+      nameInJapanese,
+      furigana,
+      dateOfBirth,
+      nationalityOrRegion,
+      phoneNumber,
+      academicRows,
+      workRows,
+      qualificationRows,
+      specialNotes,
+      businessSummary,
+      fukuokaMotivation,
+      businessRole,
+      businessBackground,
+      plannedFoundingDate,
+      productsOrServices,
+      businessOfficeAddress,
+      capitalInvestment,
+      industryCategory,
+      salesMethod,
+      suppliersAndCosts,
+      requiredResources,
+      profitabilityReason,
+      timelineRows,
+      financialInputs,
+      financeAssumptions,
+      documentLanguage,
+      photoPreviewUrl,
+    });
+  }
 
   function setFinancialInput(
     year: 'year1' | 'year2' | 'year3',
@@ -377,131 +455,13 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
   }
 
   async function handleSaveApplicantSection() {
-    const updatedCase: CaseDraft = {
-      ...currentCase,
-      applicantProfile: {
-        ...currentCase.applicantProfile,
-        fullName,
-        nameInJapanese,
-        furigana,
-        dateOfBirth,
-        nationalityOrRegion,
-      },
-      contactInfo: {
-        ...currentCase.contactInfo,
-        phoneNumber,
-      },
-      caseMetadata: {
-        ...currentCase.caseMetadata,
-        title: caseTitle,
-        status: caseStatus,
-      },
-      documentLanguage,
-    };
+    const updatedCase = makeCurrentDraftSnapshot();
 
     await persistCaseDraft(updatedCase, labels.saveSuccess);
   }
 
   async function handleSaveExtendedSections() {
-    const updatedCase: CaseDraft = {
-      ...currentCase,
-      resume: {
-        ...currentCase.resume,
-        academicHistory: uiRowsToHistory(academicRows),
-        workHistory: uiRowsToHistory(workRows),
-        qualifications: uiRowsToHistory(qualificationRows),
-        specialNotes,
-      },
-      businessProfile: {
-        ...currentCase.businessProfile,
-        motivation: fukuokaMotivation,
-        plannedFoundingDate,
-        industryCategory,
-        productsOrServices,
-        capitalInvestment: Number(capitalInvestment) || 0,
-      },
-      addressInfo: {
-        ...currentCase.addressInfo,
-        businessOfficeAddress,
-      },
-      businessOutline: {
-        ...currentCase.businessOutline,
-        summary: businessSummary,
-        salesMethod,
-        suppliersAndCosts,
-        requiredResources,
-        profitabilityReason,
-      },
-      activitySchedule: uiRowsToSchedule(timelineRows),
-      profitPlan: {
-        ...currentCase.profitPlan,
-        assumptions: {
-          year1Revenue: Number(financeAssumptions.year1Revenue) || 0,
-          costRatio: Number(financeAssumptions.costRatio) || 0,
-          fullTimeHeadcount: Number(financeAssumptions.fullTimeHeadcount) || 0,
-          partTimeHeadcount: Number(financeAssumptions.partTimeHeadcount) || 0,
-          annualFullTimeCostPerPerson: Number(financeAssumptions.annualFullTimeCostPerPerson) || 0,
-          annualPartTimeCostPerPerson: Number(financeAssumptions.annualPartTimeCostPerPerson) || 0,
-          growthRateYear2: Number(financeAssumptions.growthRateYear2) || 0,
-          growthRateYear3: Number(financeAssumptions.growthRateYear3) || 0,
-          expenseProfile: financeAssumptions.expenseProfile as FinanceAssumptions['expenseProfile'],
-        },
-        years: {
-          ...currentCase.profitPlan.years,
-          year1: {
-            ...currentCase.profitPlan.years.year1,
-            sales: Number(financialInputs.year1.sales) || 0,
-            costOfGoodsSold: Number(financialInputs.year1.costOfGoodsSold) || 0,
-            grossProfit: Number(financialInputs.year1.grossProfit) || 0,
-            sellingGeneralAdministrativeExpenses: Number(financialInputs.year1.sellingGeneralAdministrativeExpenses) || 0,
-            rentUtilitiesInternet: Number(financialInputs.year1.rentUtilitiesInternet) || 0,
-            advertisingExpense: Number(financialInputs.year1.advertisingExpense) || 0,
-            businessConsignmentExpense: Number(financialInputs.year1.businessConsignmentExpense) || 0,
-            suppliesExpense: Number(financialInputs.year1.suppliesExpense) || 0,
-            travelTransportationExpense: Number(financialInputs.year1.travelTransportationExpense) || 0,
-            directorSalary: Number(financialInputs.year1.directorSalary) || 0,
-            employeeSalary: Number(financialInputs.year1.employeeSalary) || 0,
-            legalWelfareExpense: Number(financialInputs.year1.legalWelfareExpense) || 0,
-            otherExpense: Number(financialInputs.year1.otherExpense) || 0,
-            operatingProfit: Number(financialInputs.year1.operatingProfit) || 0,
-          },
-          year2: {
-            ...currentCase.profitPlan.years.year2,
-            sales: Number(financialInputs.year2.sales) || 0,
-            costOfGoodsSold: Number(financialInputs.year2.costOfGoodsSold) || 0,
-            grossProfit: Number(financialInputs.year2.grossProfit) || 0,
-            sellingGeneralAdministrativeExpenses: Number(financialInputs.year2.sellingGeneralAdministrativeExpenses) || 0,
-            rentUtilitiesInternet: Number(financialInputs.year2.rentUtilitiesInternet) || 0,
-            advertisingExpense: Number(financialInputs.year2.advertisingExpense) || 0,
-            businessConsignmentExpense: Number(financialInputs.year2.businessConsignmentExpense) || 0,
-            suppliesExpense: Number(financialInputs.year2.suppliesExpense) || 0,
-            travelTransportationExpense: Number(financialInputs.year2.travelTransportationExpense) || 0,
-            directorSalary: Number(financialInputs.year2.directorSalary) || 0,
-            employeeSalary: Number(financialInputs.year2.employeeSalary) || 0,
-            legalWelfareExpense: Number(financialInputs.year2.legalWelfareExpense) || 0,
-            otherExpense: Number(financialInputs.year2.otherExpense) || 0,
-            operatingProfit: Number(financialInputs.year2.operatingProfit) || 0,
-          },
-          year3: {
-            ...currentCase.profitPlan.years.year3,
-            sales: Number(financialInputs.year3.sales) || 0,
-            costOfGoodsSold: Number(financialInputs.year3.costOfGoodsSold) || 0,
-            grossProfit: Number(financialInputs.year3.grossProfit) || 0,
-            sellingGeneralAdministrativeExpenses: Number(financialInputs.year3.sellingGeneralAdministrativeExpenses) || 0,
-            rentUtilitiesInternet: Number(financialInputs.year3.rentUtilitiesInternet) || 0,
-            advertisingExpense: Number(financialInputs.year3.advertisingExpense) || 0,
-            businessConsignmentExpense: Number(financialInputs.year3.businessConsignmentExpense) || 0,
-            suppliesExpense: Number(financialInputs.year3.suppliesExpense) || 0,
-            travelTransportationExpense: Number(financialInputs.year3.travelTransportationExpense) || 0,
-            directorSalary: Number(financialInputs.year3.directorSalary) || 0,
-            employeeSalary: Number(financialInputs.year3.employeeSalary) || 0,
-            legalWelfareExpense: Number(financialInputs.year3.legalWelfareExpense) || 0,
-            otherExpense: Number(financialInputs.year3.otherExpense) || 0,
-            operatingProfit: Number(financialInputs.year3.operatingProfit) || 0,
-          },
-        },
-      },
-    };
+    const updatedCase = makeCurrentDraftSnapshot();
 
     await persistCaseDraft(updatedCase, 'Extended sections saved.');
   }
@@ -512,7 +472,7 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ section, result }),
+      body: JSON.stringify({ section, result, currentDraft: makeCurrentDraftSnapshot() }),
     });
 
     if (!response.ok) {
@@ -520,7 +480,7 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
     }
 
     const payload = (await response.json()) as { case: CaseDraft; usedFallback?: boolean };
-    setCurrentCase(payload.case);
+    applyCaseToEditor(payload.case);
     setErrorMessage(payload.usedFallback ? 'AI provider was unavailable. A fallback draft was used.' : '');
     setStatusMessage(`${section} regenerated.`);
   }
@@ -533,6 +493,16 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
         return currentCase.businessProfile.motivation;
       case 'businessOperations':
         return currentCase.businessOutline.salesMethod;
+      case 'businessRole':
+        return currentCase.businessProfile.role;
+      case 'businessBackground':
+        return currentCase.businessProfile.background;
+      case 'suppliersAndCosts':
+        return currentCase.businessOutline.suppliersAndCosts;
+      case 'requiredResources':
+        return currentCase.businessOutline.requiredResources;
+      case 'profitabilityReason':
+        return currentCase.businessOutline.profitabilityReason;
       case 'timeline':
         return currentCase.activitySchedule.map((row) => row.activity).join('\n');
     }
@@ -544,7 +514,7 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ section, previewOnly: true }),
+      body: JSON.stringify({ section, previewOnly: true, currentDraft: makeCurrentDraftSnapshot() }),
     });
 
     if (!response.ok) {
@@ -557,6 +527,8 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
       section,
       currentText: getCurrentSectionText(section),
       suggestedText: payload.suggestion.draftText,
+      unresolvedQuestions: payload.suggestion.unresolvedQuestions,
+      assumedFields: payload.suggestion.assumedFields,
     });
   }
 
@@ -567,8 +539,8 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
 
     await handleRegenerateSection(draftPreview.section, {
       draftText: draftPreview.suggestedText,
-      unresolvedQuestions: [],
-      assumedFields: [],
+      unresolvedQuestions: draftPreview.unresolvedQuestions,
+      assumedFields: draftPreview.assumedFields,
     });
     setDraftPreview(null);
   }
@@ -593,11 +565,43 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
     }
 
     const payload = (await response.json()) as { case: CaseDraft; usedFallback?: boolean };
-    setCurrentCase(payload.case);
+    applyCaseToEditor(payload.case);
     setIntakeTranscript('');
     setErrorMessage(payload.usedFallback ? 'AI provider was unavailable. A fallback extraction was used.' : '');
     setStatusMessage('AI intake applied to the case draft.');
     setIsApplyingIntake(false);
+  }
+
+  async function handleGenerateDraftBundle(mode: 'narrativeOnly' | 'narrativeWithFinance') {
+    setIsGeneratingDraftBundle(true);
+
+    const response = await fetch(`/api/cases/${currentCase.id}/ai/draft-bundle`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ mode, currentDraft: makeCurrentDraftSnapshot() }),
+    });
+
+    if (!response.ok) {
+      setIsGeneratingDraftBundle(false);
+      throw new Error('Failed to generate draft bundle.');
+    }
+
+    const payload = (await response.json()) as {
+      case: CaseDraft;
+      usedFallback?: boolean;
+      includedFinanceAssumptions?: boolean;
+    };
+
+    applyCaseToEditor(payload.case);
+    setErrorMessage(payload.usedFallback ? 'AI provider was unavailable. Fallback draft content was used.' : '');
+    setStatusMessage(
+      mode === 'narrativeWithFinance'
+        ? 'Narrative draft and finance assumptions generated.'
+        : 'Narrative draft generated.',
+    );
+    setIsGeneratingDraftBundle(false);
   }
 
   async function handlePhotoUpload(file: File | null) {
@@ -629,7 +633,7 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
     }
 
     const payload = (await response.json()) as { case: CaseDraft };
-    setCurrentCase(payload.case);
+    applyCaseToEditor(payload.case);
     setPhotoPreviewUrl(dataUrl);
     setStatusMessage('Photo uploaded.');
   }
@@ -644,7 +648,17 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
 
     await persistCaseDraft(persistedDraft, `Document language saved as ${documentLanguage}.`);
 
-    const sections: DraftableSection[] = ['businessConcept', 'fukuokaMotivation', 'businessOperations', 'timeline'];
+    const sections: DraftableSection[] = [
+      'businessConcept',
+      'fukuokaMotivation',
+      'businessOperations',
+      'businessRole',
+      'businessBackground',
+      'suppliersAndCosts',
+      'requiredResources',
+      'profitabilityReason',
+      'timeline',
+    ];
     let latestCase = persistedDraft;
 
     for (const section of sections) {
@@ -663,7 +677,7 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
 
       const payload = (await response.json()) as { case: CaseDraft };
       latestCase = payload.case;
-      setCurrentCase(payload.case);
+      applyCaseToEditor(payload.case);
     }
 
     setStatusMessage(`Draft regenerated in ${documentLanguage}.`);
@@ -833,6 +847,8 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
         capitalInvestment={capitalInvestment}
         industryCategory={industryCategory}
         fukuokaMotivation={fukuokaMotivation}
+        businessRole={businessRole}
+        businessBackground={businessBackground}
         salesMethod={salesMethod}
         suppliersAndCosts={suppliersAndCosts}
         requiredResources={requiredResources}
@@ -847,6 +863,8 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
         onBusinessOfficeAddressChange={setBusinessOfficeAddress}
         onCapitalInvestmentChange={setCapitalInvestment}
         onFukuokaMotivationChange={setFukuokaMotivation}
+        onBusinessRoleChange={setBusinessRole}
+        onBusinessBackgroundChange={setBusinessBackground}
         onSalesMethodChange={setSalesMethod}
         onSuppliersAndCostsChange={setSuppliersAndCosts}
         onRequiredResourcesChange={setRequiredResources}
@@ -859,8 +877,14 @@ export function CaseEditor({ initialCase, locale, labels }: CaseEditorProps) {
         onResetFinanceGenerator={handleResetFinanceGenerator}
         onIndustryCategoryChange={setIndustryCategory}
         onGenerateFinance={handleGenerateFinance}
+        onGenerateContentDraft={() => handleGenerateDraftBundle('narrativeOnly')}
+        onGenerateContentAndFinance={() => handleGenerateDraftBundle('narrativeWithFinance')}
         onSaveExtendedSections={handleSaveExtendedSections}
         statusMessage={statusMessage}
+        errorMessage={errorMessage}
+        unresolvedQuestions={currentCase.generationMetadata.unresolvedQuestions}
+        assumedFields={currentCase.generationMetadata.assumedFields}
+        isGeneratingDraftBundle={isGeneratingDraftBundle}
       />
 
       <div className="grid gap-4 md:grid-cols-2">

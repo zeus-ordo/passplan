@@ -64,6 +64,8 @@ type BusinessFinanceSectionsProps = {
   businessOfficeAddress: string;
   capitalInvestment: string;
   fukuokaMotivation: string;
+  businessRole: string;
+  businessBackground: string;
   salesMethod: string;
   suppliersAndCosts: string;
   requiredResources: string;
@@ -78,6 +80,8 @@ type BusinessFinanceSectionsProps = {
   onBusinessOfficeAddressChange: (value: string) => void;
   onCapitalInvestmentChange: (value: string) => void;
   onFukuokaMotivationChange: (value: string) => void;
+  onBusinessRoleChange: (value: string) => void;
+  onBusinessBackgroundChange: (value: string) => void;
   onSalesMethodChange: (value: string) => void;
   onSuppliersAndCostsChange: (value: string) => void;
   onRequiredResourcesChange: (value: string) => void;
@@ -91,8 +95,14 @@ type BusinessFinanceSectionsProps = {
   industryCategory: IndustryCategory;
   onIndustryCategoryChange: (value: IndustryCategory) => void;
   onGenerateFinance: () => void;
+  onGenerateContentDraft: () => void;
+  onGenerateContentAndFinance: () => void;
   onSaveExtendedSections: () => void;
   statusMessage: string;
+  errorMessage?: string;
+  unresolvedQuestions: string[];
+  assumedFields: string[];
+  isGeneratingDraftBundle: boolean;
 };
 
 export function BusinessFinanceSections(props: BusinessFinanceSectionsProps) {
@@ -113,6 +123,27 @@ export function BusinessFinanceSections(props: BusinessFinanceSectionsProps) {
     <>
       <div id="business-concept">
         <SectionCard title={props.businessConceptTitle}>
+          <div className="mb-4 flex flex-wrap gap-3">
+            <button className="rounded-full border border-blue-300 px-4 py-2 text-sm font-medium text-blue-700" disabled={props.isGeneratingDraftBundle} onClick={props.onGenerateContentDraft} type="button">Generate content draft</button>
+            <button className="rounded-full bg-blue-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-60" disabled={props.isGeneratingDraftBundle} onClick={props.onGenerateContentAndFinance} type="button">Generate content + finance</button>
+          </div>
+          {props.unresolvedQuestions.length > 0 ? (
+            <div className="mb-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+              <div className="font-medium">Missing facts you can fill later</div>
+              <ul className="mt-2 list-disc pl-5">
+                {props.unresolvedQuestions.map((question) => (
+                  <li key={question}>{question}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {props.assumedFields.length > 0 ? (
+            <div className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <div className="font-medium">AI-assumed fields</div>
+              <div className="mt-2 break-words">{props.assumedFields.join(', ')}</div>
+            </div>
+          ) : null}
+          {props.errorMessage ? <div className="mb-4 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900">{props.errorMessage}</div> : null}
           {props.form12Errors.length > 0 ? (
             <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
               <ul className="list-disc pl-5">
@@ -149,6 +180,8 @@ export function BusinessFinanceSections(props: BusinessFinanceSectionsProps) {
       <div id="business-operations">
         <SectionCard title={props.operationsTitle}>
           <div className="grid gap-4 lg:grid-cols-3">
+            <label className="space-y-2 text-sm font-medium text-slate-900 lg:col-span-3"><span>Founder role</span><textarea className="min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2" onChange={(event) => props.onBusinessRoleChange(event.target.value)} value={props.businessRole} /></label>
+            <label className="space-y-2 text-sm font-medium text-slate-900 lg:col-span-3"><span>Founder background</span><textarea className="min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2" onChange={(event) => props.onBusinessBackgroundChange(event.target.value)} value={props.businessBackground} /></label>
             <label className="space-y-2 text-sm font-medium text-slate-900 lg:col-span-3"><span className="flex items-center gap-2"><span>Sales method</span><FieldHint text={props.financeHelp.businessFieldHints.salesMethod} /></span><textarea className="min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2" onChange={(event) => props.onSalesMethodChange(event.target.value)} value={props.salesMethod} /><span className="block text-xs font-normal text-slate-500">{props.financeHelp.businessFieldHints.salesMethod}</span></label>
             <label className="space-y-2 text-sm font-medium text-slate-900 lg:col-span-3"><span className="flex items-center gap-2"><span>Suppliers and costs</span><FieldHint text={props.financeHelp.businessFieldHints.suppliersAndCosts} /></span><textarea className="min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2" onChange={(event) => props.onSuppliersAndCostsChange(event.target.value)} value={props.suppliersAndCosts} /><span className="block text-xs font-normal text-slate-500">{props.financeHelp.businessFieldHints.suppliersAndCosts}</span></label>
             <label className="space-y-2 text-sm font-medium text-slate-900 lg:col-span-3"><span className="flex items-center gap-2"><span>Required resources</span><FieldHint text={props.financeHelp.businessFieldHints.requiredResources} /></span><textarea className="min-h-24 w-full rounded-xl border border-slate-300 px-3 py-2" onChange={(event) => props.onRequiredResourcesChange(event.target.value)} value={props.requiredResources} /><span className="block text-xs font-normal text-slate-500">{props.financeHelp.businessFieldHints.requiredResources}</span></label>
