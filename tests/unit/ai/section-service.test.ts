@@ -69,4 +69,75 @@ describe('section drafting service', () => {
 
     expect(updated.localizedContent.ja.businessConcept).toBe('Japanese business concept draft');
   });
+
+  it('supports broader narrative drafting targets', () => {
+    const draft = createEmptyCaseDraft();
+
+    const roleDraft = applySectionDraft(draft, 'businessRole', {
+      draftText: 'The founder will lead partnerships and market-entry execution.',
+      unresolvedQuestions: [],
+      assumedFields: [],
+    });
+    expect(roleDraft.businessProfile.role).toContain('partnerships');
+
+    const backgroundDraft = applySectionDraft(draft, 'businessBackground', {
+      draftText: 'The founder has prior experience supporting cross-border retail brands.',
+      unresolvedQuestions: [],
+      assumedFields: [],
+    });
+    expect(backgroundDraft.businessProfile.background).toContain('cross-border');
+
+    const suppliersDraft = applySectionDraft(draft, 'suppliersAndCosts', {
+      draftText: 'The company will source packaging from local vendors and logistics from third-party carriers.',
+      unresolvedQuestions: [],
+      assumedFields: [],
+    });
+    expect(suppliersDraft.businessOutline.suppliersAndCosts).toContain('local vendors');
+
+    const resourcesDraft = applySectionDraft(draft, 'requiredResources', {
+      draftText: 'The venture needs a small office, bilingual staff, and regional distribution partners.',
+      unresolvedQuestions: [],
+      assumedFields: [],
+    });
+    expect(resourcesDraft.businessOutline.requiredResources).toContain('bilingual staff');
+
+    const profitabilityDraft = applySectionDraft(draft, 'profitabilityReason', {
+      draftText: 'The business earns recurring margin from retained export support and fulfillment coordination.',
+      unresolvedQuestions: [],
+      assumedFields: [],
+    });
+    expect(profitabilityDraft.businessOutline.profitabilityReason).toContain('recurring margin');
+  });
+
+  it('applies narrative drafts even when applicant basics are still blank', () => {
+    const draft = createEmptyCaseDraft();
+
+    expect(draft.applicantProfile.fullName).toBe('');
+    expect(draft.contactInfo.phoneNumber).toBe('');
+
+    const updated = applySectionDraft(draft, 'requiredResources', {
+      draftText: 'A compact office, bilingual operator, and inventory software are required.',
+      unresolvedQuestions: ['official business office address'],
+      assumedFields: ['businessOutline.requiredResources'],
+    });
+
+    expect(updated.businessOutline.requiredResources).toContain('inventory software');
+    expect(updated.generationMetadata.unresolvedQuestions).toContain('official business office address');
+    expect(updated.generationMetadata.assumedFields).toContain('businessOutline.requiredResources');
+  });
+
+  it('tells the model to draft from partial business context without inventing legal identity facts', () => {
+    const prompt = buildSectionDraftingPrompt({
+      draftableSection: 'profitabilityReason',
+      targetLanguage: 'en',
+      unresolvedData: ['applicant legal name', 'registered office address'],
+      structuredFacts: {
+        product: 'cross-border expansion support for wellness brands',
+      },
+    });
+
+    expect(prompt).toContain('Draft from partial business context when necessary.');
+    expect(prompt).toContain('Do not invent legal identity facts or official registration details.');
+    expect(prompt).toContain('If information is missing, return a question or placeholder instead of inventing facts.');
+  });
 });

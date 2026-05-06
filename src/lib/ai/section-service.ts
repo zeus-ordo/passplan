@@ -3,7 +3,16 @@ import { caseSchema } from '@/lib/schema/case-schema';
 import type { SupportedDocumentLanguage } from '@/lib/schema/case-schema-support';
 import type { CaseDraft } from '@/types/case';
 
-export type DraftableSection = 'fukuokaMotivation' | 'businessConcept' | 'businessOperations' | 'timeline';
+export type DraftableSection =
+  | 'fukuokaMotivation'
+  | 'businessConcept'
+  | 'businessOperations'
+  | 'businessRole'
+  | 'businessBackground'
+  | 'suppliersAndCosts'
+  | 'requiredResources'
+  | 'profitabilityReason'
+  | 'timeline';
 
 export type SectionDraftResult = {
   draftText: string;
@@ -38,6 +47,26 @@ export function applySectionDraft(
     case 'businessOperations':
       nextDraft.businessOutline.salesMethod = result.draftText;
       nextDraft.localizedContent[targetLanguage].businessOperations = result.draftText;
+      break;
+    case 'businessRole':
+      nextDraft.businessProfile.role = result.draftText;
+      nextDraft.localizedContent[targetLanguage].businessRole = result.draftText;
+      break;
+    case 'businessBackground':
+      nextDraft.businessProfile.background = result.draftText;
+      nextDraft.localizedContent[targetLanguage].businessBackground = result.draftText;
+      break;
+    case 'suppliersAndCosts':
+      nextDraft.businessOutline.suppliersAndCosts = result.draftText;
+      nextDraft.localizedContent[targetLanguage].suppliersAndCosts = result.draftText;
+      break;
+    case 'requiredResources':
+      nextDraft.businessOutline.requiredResources = result.draftText;
+      nextDraft.localizedContent[targetLanguage].requiredResources = result.draftText;
+      break;
+    case 'profitabilityReason':
+      nextDraft.businessOutline.profitabilityReason = result.draftText;
+      nextDraft.localizedContent[targetLanguage].profitabilityReason = result.draftText;
       break;
     case 'timeline':
       nextDraft.activitySchedule = [
