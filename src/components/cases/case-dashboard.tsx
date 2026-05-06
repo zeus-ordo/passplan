@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
+import { formatDashboardUpdatedAt } from '@/components/cases/case-dashboard-format';
 import { validateCaseDraft } from '@/lib/validation/case-validation';
 import type { CaseDraft } from '@/types/case';
 
@@ -119,7 +120,7 @@ export function CaseDashboard({ cases, locale }: CaseDashboardProps) {
                   </div>
                   <p className="text-sm text-slate-600">Language: {caseItem.documentLanguage}</p>
                   <p className="text-sm text-slate-600">Workflow status: {caseItem.caseMetadata.status}</p>
-                  <p className="text-sm text-slate-500">Updated: {new Date(caseItem.updatedAt).toLocaleString()}</p>
+                  <p className="text-sm text-slate-500">Updated: {formatDashboardUpdatedAt(caseItem.updatedAt)}</p>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link className="rounded-full border border-slate-300 px-3 py-2 text-sm text-slate-700" href={`/${locale}/cases/${caseItem.id}/edit`}>
